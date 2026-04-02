@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müşteri (Vatandaş) Portalı | OtoPark Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="overflow-y: auto;">
+    <div style="max-width: 1200px; margin: 40px auto; padding: 20px;">
+
+        <header style="text-align: center; margin-bottom: 50px;">
+            <div class="logo-icon-bg" style="margin: 0 auto 20px auto; width: 60px; height: 60px; font-size:30px;">🚗
+            </div>
+            <h1 class="page-title" style="margin-bottom: 10px;">Vatandaş / Müşteri Portalı</h1>
+            <p style="color: var(--text-secondary);">Otopark giriş, çıkış ve online ödeme simulasyonu ekranı.</p>
+        </header>
+
+        <div class="split-layout">
+
+            <!-- KULLANICI GİRİŞ KAYDI PANELİ -->
+            <div class="glass-panel text-left fade-in-1">
+                <div class="panel-header">
+                    <div class="icon-box blue">📥</div>
+                    <h2>Otoparka Giriş Kaydı</h2>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                    Sisteme giriş yaptığınız anda veritabanında "GirisTarihi" otomatik atılır, tarafınıza benzersiz
+                    `#ARK-XXXX` takip kodu üretilir ve otoparkımızdaki seçili alan (Slot Tablosu) dolu konuma (False)
+                    geçer.
+                </p>
+                <form class="custom-form" onsubmit="event.preventDefault(); girisYap();">
+                    <div class="form-group">
+                        <label>Aracınızın Plakası</label>
+                        <input type="text" id="iptPlaka" class="form-control uppercase" placeholder="Örn: 34 ABC 123"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Araç Tipi (Hangi Tarife)</label>
+                        <select class="form-control" id="iptTip">
+                            <option value="1">Binek / Otomobil</option>
+                            <option value="2">Ticari / Minibüs</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-4" style="font-size: 16px;">Sisteme Giriş
+                        Yap ve Bariyeri Aç</button>
+
+                    <div id="girisSonuc"
+                        style="display: none; margin-top: 20px; padding: 15px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 10px; color: #60a5fa;">
+                        <strong>Giriş Başarılı! (Durum: İçeride)</strong><br>
+                        Takip Numaranız: <span id="takipNosu"
+                            style="font-family: monospace; font-size:16px; color:white; font-weight:bold;">#ARK-1024</span><br>
+                        <small>Lütfen çıkış yaparken bu numarayı kullanmak üzere not edin.</small>
+                    </div>
+                </form>
+            </div>
+
+            <!-- BİLET SORGULAMA VE ÖDEME SİMÜLASYONU PANELİ -->
+            <div class="glass-panel text-left fade-in-2">
+                <div class="panel-header">
+                    <div class="icon-box green">💳</div>
+                    <h2>Bilet Sorgulama & Ödeme</h2>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                    Plakanız veya `#ARK` takip kodunuz ile o anki borcunuzu ve içerle kalınan net süreyi (C# TimeSpan
+                    Algoritması) görüntüleyin ve çıkış yapın.
+                </p>
+                <form class="custom-form" onsubmit="event.preventDefault(); sorgula();">
+                    <div class="form-group mt-4 text-left">
+                        <label>Takip Numarası veya Plaka</label>
+                        <input type="text" class="form-control uppercase" placeholder="ARK-1024 veya 34 ABC 123"
+                            style="border-radius: 12px;" required>
+                        <small style="color: var(--text-secondary); margin-top: 5px;">Başına # işareti koymanıza gerek
+                            yoktur, direkt yazabilirsiniz.</small>
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-block mt-4"
+                        style="background: rgba(255,255,255,0.1);">Borcumu Sorgula</button>
+                </form>
+
+                <!-- Sorgu Sonucu (Durum: Ödeme Bekliyor) -->
+                <div id="sorguSonuc" style="display:none; margin-top:25px;">
+                    <div
+                        style="display:flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom:10px;">
+                        <span style="color: var(--text-secondary);">Mevcut Durum:</span>
+                        <span class="status-badge active"
+                            style="color:var(--warning); background:rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3);">Ödeme
+                            Bekliyor</span>
+                    </div>
+                    <div style="display:flex; justify-content: space-between; padding-top:15px; margin-bottom: 10px;">
+                        <span style="color: var(--text-secondary);">Sisteme Kaydedilen Bilgi:</span>
+                        <span style="font-weight: 600;" id="lblGirisSaat">Veri Çekiliyor...</span>
+                    </div>
+                    <div style="display:flex; justify-content: space-between;">
+                        <span style="color: var(--text-secondary);">Hesaplanan Otopark Ücreti:</span>
+                        <span style="font-size: 28px; font-weight: 700; color: var(--success);" id="lblTutar">₺0.00</span>
+                    </div>
+
+                    <!-- Kredi Kartı Ödeme Simülasyonu -->
+                    <div style="margin-top: 30px; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px;">
+                        <h3 style="font-size: 16px; margin-bottom: 15px;">Kredi Kartı Ödeme Simülasyonu</h3>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label>Kart Üzerindeki İsim</label>
+                            <input type="text" class="form-control" placeholder="AHMET YILMAZ">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label>Kart Numarası (Dummy Data)</label>
+                            <input type="text" class="form-control" placeholder="**** **** **** 1234">
+                        </div>
+                        <button type="button" onclick="ode()" class="btn btn-success btn-block"><i
+                                class="fa-solid fa-lock"></i> Öde ve Çık (Tamamla)</button>
+                    </div>
+                </div>
+
+                <!-- Tamamlanma Onayı -->
+                <div id="tamamlandiOnay"
+                    style="display: none; margin-top: 20px; padding: 20px; text-align: center; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 10px; color: #34d399;">
+                    <h3 style="margin-bottom: 10px;">Ödeme Alındı!</h3>
+                    <p>Mevcut Durum: <strong>"Tamamlandı"</strong> olarak güncellendi ve bariyer açıldı. İyi
+                        yolculuklar!</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 50px;">
+            <a href="index.html" class="btn btn-secondary">Yönetici Paneline (Dashboard) Dön</a>
+        </div>
+    </div>
+
+    <!-- Interactivity (Simülasyon C# api bağlanana kadar arayüz gösterimi) -->
+    <script>
+        async function girisYap() {
+            const plaka = document.getElementById('iptPlaka').value;
+            const tip = document.getElementById('iptTip').value;
+            
+            const res = await fetch('http://localhost:5000/api/giris', {
+                method: 'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({ plaka: plaka, tipId: parseInt(tip) })
+            });
+            const data = await res.json();
+            
+            document.getElementById('girisSonuc').style.display = 'block';
+            document.getElementById('takipNosu').innerText = data.takipNo; // Kalıcı ID Veritabanından!
+        }
+        
+        async function sorgula() {
+            const takipNo = document.getElementById('iptSorgu').value;
+            const res = await fetch('http://localhost:5000/api/vatandas/sorgula/' + encodeURIComponent(takipNo));
+            if(res.ok) {
+                const data = await res.json();
+                document.getElementById('sorguSonuc').style.display = 'block';
+                document.getElementById('tamamlandiOnay').style.display = 'none';
+                
+                // HTML UPDATE
+                document.getElementById('lblGirisSaat').innerText = "Giriş: " + data.girisSaat;
+                document.getElementById('lblTutar').innerText = "₺" + data.borc.toLocaleString();
+            } else {
+                alert("Takip no veya plaka bulunamadı!");
+            }
+        }
+        
+        async function ode() {
+            const takipNo = document.getElementById('iptSorgu').value;
+            const res = await fetch('http://localhost:5000/api/vatandas/ode', {
+                method: 'POST',
+                headers:{'Content-Type':'application/json'},
+                body: JSON.stringify({ takipNo: takipNo })
+            });
+            
+            if(res.ok) {
+                document.getElementById('sorguSonuc').style.display = 'none';
+                document.getElementById('tamamlandiOnay').style.display = 'block';
+            } else {
+                alert("Ödeme sırasında hata oluştu.");
+            }
+        }
+    </script>
+</body>
+
+</html>

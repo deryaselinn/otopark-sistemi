@@ -1,0 +1,6 @@
+@OtoparkBackend_HostAddress = http://localhost:5233
+
+GET {{OtoparkBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finansal Raporlar | OtoPark Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js Kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sol Menü -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon-bg"><i class="fa-solid fa-car-side"></i></div>
+                <h2>OtoPark <span>Pro</span></h2>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie icon"></i> Ana Ekran</a>
+                <a href="giris_cikis.html" class="nav-item"><i class="fa-solid fa-right-to-bracket icon"></i> Giriş /
+                    Çıkış</a>
+                <a href="tarifeler.html" class="nav-item"><i class="fa-solid fa-tags icon"></i> Tarifeler</a>
+                <a href="raporlar.html" class="nav-item active"><i class="fa-solid fa-chart-line icon"></i> Finansal
+                    Raporlar</a>
+                <a href="personel.html" class="nav-item"><i class="fa-solid fa-users icon"></i> Personel Yönetimi</a>
+                <a href="vatandas.html" class="nav-item" target="_blank"><i class="fa-solid fa-globe icon"></i> Vatandaş
+                    Portalı</a>
+            </nav>
+        </aside>
+
+        <!-- Ana İçerik -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Rapor Arşivinde Ara...">
+                </div>
+                <div class="header-right">
+                    <div class="admin-profile">
+                        <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="admin-info">
+                            <span class="name">Sistem Yöneticisi</span>
+                            <span class="role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard">
+                <div class="table-header fade-in-1">
+                    <h1 class="page-title" style="margin-bottom:0;">Finansal Raporlar & Analizler</h1>
+                    <select class="form-control"
+                        style="width: auto; background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #60a5fa; outline: none; cursor: pointer;">
+                        <option>Son 7 Gün</option>
+                        <option>Bu Ay</option>
+                        <option>Yıllık Rapor</option>
+                    </select>
+                </div>
+
+                <div class="split-layout mt-4">
+                    <!-- Grafik 1: Gelir -->
+                    <div class="glass-panel fade-in-2" style="padding: 30px;">
+                        <div
+                            style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 20px;">
+                            <h2 style="font-size: 18px; font-weight: 600;"><i class="fa-solid fa-wallet"
+                                    style="color:#3b82f6; margin-right:8px;"></i> Günlük Toplam Kazanç (₺)</h2>
+                            <button class="btn-action"><i class="fa-solid fa-download"></i></button>
+                        </div>
+                        <canvas id="gelirChart" height="200"></canvas>
+                    </div>
+
+                    <!-- Grafik 2: Yoğunluk -->
+                    <div class="glass-panel fade-in-3" style="padding: 30px;">
+                        <div
+                            style="display:flex; justify-content: space-between; align-items:center; margin-bottom: 20px;">
+                            <h2 style="font-size: 18px; font-weight: 600;"><i class="fa-solid fa-chart-column"
+                                    style="color:#10b981; margin-right:8px;"></i> Saatlik Müşteri Yoğunluğu</h2>
+                            <button class="btn-action"><i class="fa-solid fa-download"></i></button>
+                        </div>
+                        <canvas id="yogunlukChart" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="stats-grid mt-4 fade-in-4" style="margin-top: 30px;">
+                    <div class="glass-panel" style="text-align: center; padding: 25px;">
+                        <p style="color: var(--text-secondary); margin-bottom: 10px; font-size: 14px;">En Çok Tercih
+                            Edilen Tarife</p>
+                        <h3 style="font-size: 24px; color: var(--accent-primary);">Otomobil (%78)</h3>
+                    </div>
+                    <div class="glass-panel" style="text-align: center; padding: 25px;">
+                        <p style="color: var(--text-secondary); margin-bottom: 10px; font-size: 14px;">Ortalama Otopark
+                            Kullanım Süresi</p>
+                        <h3 style="font-size: 24px; color: #10b981;">2 Saat 15 Dk</h3>
+                    </div>
+                    <div class="glass-panel"
+                        style="text-align: center; padding: 25px; border: 1px solid rgba(245,158,11,0.3);">
+                        <p style="color: var(--text-secondary); margin-bottom: 10px; font-size: 14px;">Aylık Toplam Net
+                            Ciro</p>
+                        <h3 style="font-size: 32px; color: #f59e0b;">₺34,250<span style="font-size:16px;">.00</span>
+                        </h3>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        // Tablo ve font global ayarları
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Inter';
+
+        // 1. GÜNLÜK GELİR GRAFİĞİ (Line Chart)
+        const ctx1 = document.getElementById('gelirChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'],
+                datasets: [{
+                    label: 'Ciro Tutarı (₺)',
+                    data: [2200, 1900, 2500, 2100, 3400, 4200, 3800],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)', // Açık mavi dolgu 
+                    borderWidth: 3,
+                    tension: 0.4, // Çizgiyi kavisli yapar
+                    fill: true,
+                    pointBackgroundColor: '#0f172a',
+                    pointBorderColor: '#3b82f6',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        beginAtZero: true,
+                        ticks: { callback: function (value) { return '₺' + value; } }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // 2. SAATLİK YOĞUNLUK GRAFİĞİ (Bar Chart)
+        const ctx2 = document.getElementById('yogunlukChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
+                datasets: [{
+                    label: 'Giren Araç Sayısı',
+                    data: [20, 45, 60, 55, 80, 115, 70, 30],
+                    backgroundColor: '#10b981', // Açık yeşil
+                    borderRadius: 6, // Köşeleri yuvarlak bar
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        beginAtZero: true
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

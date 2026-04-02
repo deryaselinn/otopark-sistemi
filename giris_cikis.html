@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş / Çıkış | OtoPark Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sol Menü -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon-bg"><i class="fa-solid fa-car-side"></i></div>
+                <h2>OtoPark <span>Pro</span></h2>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie icon"></i> Ana Ekran</a>
+                <a href="giris_cikis.html" class="nav-item active"><i class="fa-solid fa-right-to-bracket icon"></i>
+                    Giriş / Çıkış</a>
+                <a href="tarifeler.html" class="nav-item"><i class="fa-solid fa-tags icon"></i> Tarifeler</a>
+                <a href="raporlar.html" class="nav-item"><i class="fa-solid fa-chart-line icon"></i> Finansal
+                    Raporlar</a>
+                <a href="personel.html" class="nav-item"><i class="fa-solid fa-users icon"></i> Personel Yönetimi</a>
+                <a href="vatandas.html" class="nav-item" target="_blank"><i class="fa-solid fa-globe icon"></i> Vatandaş
+                    Portalı</a>
+            </nav>
+        </aside>
+
+        <!-- Ana İçerik -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Plaka, Müşteri veya Alan Ara...">
+                </div>
+                <div class="header-right">
+                    <button class="notification-btn"><i class="fa-regular fa-bell"></i><span
+                            class="dot"></span></button>
+                    <div class="admin-profile">
+                        <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="admin-info">
+                            <span class="name">Sistem Yöneticisi</span>
+                            <span class="role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard">
+                <h1 class="page-title">Araç Giriş / Çıkış İşlemleri</h1>
+
+                <div class="split-layout">
+                    <!-- Araç Giriş Formu -->
+                    <div class="glass-panel form-panel fade-in-1">
+                        <div class="panel-header">
+                            <div class="icon-box blue"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+                            <h2>Yeni Araç Girişi</h2>
+                        </div>
+
+                        <form class="custom-form">
+                            <div class="form-group">
+                                <label>Araç Plakası</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-car-side"></i>
+                                    <input type="text" placeholder="Örn: 34 ABC 123" class="plate-input uppercase"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Araç Tipi / Tarife</label>
+                                    <select class="form-control" required>
+                                        <option value="">Seçiniz</option>
+                                        <option value="1">Otomobil (₺20/saat)</option>
+                                        <option value="2">Minibüs (₺30/saat)</option>
+                                        <option value="3">Motosiklet (₺10/saat)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Park Alanı</label>
+                                    <select class="form-control" required>
+                                        <option value="">Otomatik Ata</option>
+                                        <option value="A1">A-01 (Boş)</option>
+                                        <option value="A2">A-02 (Boş)</option>
+                                        <option value="B1">B-01 (Boş)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Müşteri (Opsiyonel)</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" placeholder="Abone müşteri arayın...">
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-block mt-4">
+                                <i class="fa-solid fa-check"></i> Giriş İşlemini Kaydet
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Araç Çıkış Formu -->
+                    <div class="glass-panel form-panel fade-in-2">
+                        <div class="panel-header">
+                            <div class="icon-box green"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+                            <h2>Araç Çıkışı & Ödeme</h2>
+                        </div>
+
+                        <div class="exit-search">
+                            <div class="search-bar full-width">
+                                <i class="fa-solid fa-magnifying-glass search-icon" style="z-index: 2;"></i>
+                                <input type="text" placeholder="İçerideki aracın plakasını arayın..."
+                                    class="plate-input uppercase" value="34 ABC 123"
+                                    style="font-weight: bold; background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3);">
+                            </div>
+                        </div>
+
+                        <!-- Seçili Araç Bilgisi -->
+                        <div class="selected-vehicle mt-4">
+                            <div class="vehicle-info-card">
+                                <div class="v-header">
+                                    <span class="plate large">34 ABC 123</span>
+                                    <span class="spot-badge">A-01</span>
+                                </div>
+
+                                <div class="v-details">
+                                    <div class="detail-item">
+                                        <span class="label">Araç Tipi:</span>
+                                        <span class="value">Otomobil</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="label">Giriş Saati:</span>
+                                        <span class="value">10:45 (Bugün)</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="label">İçeride Kalma:</span>
+                                        <span class="value highlight">3 Saat 10 Dk</span>
+                                    </div>
+                                </div>
+
+                                <div class="fee-calculation">
+                                    <div class="fee-row">
+                                        <span>Tarife (Otomobil):</span>
+                                        <span>₺20 / Saat</span>
+                                    </div>
+                                    <div class="fee-row">
+                                        <span>Hesaplanan:</span>
+                                        <span>4 Saat x ₺20</span>
+                                    </div>
+                                    <div class="fee-total">
+                                        <span>Ödenecek Tutar:</span>
+                                        <span class="amount">₺80.00</span>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="btn btn-success btn-block mt-4">
+                                    <i class="fa-solid fa-cash-register"></i> Ödeme Al ve Çıkış Yap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtoPark Pro | Yönetim Sistemi</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sol Menü -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon-bg"><i class="fa-solid fa-car-side"></i></div>
+                <h2>OtoPark <span>Pro</span></h2>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-item active"><i class="fa-solid fa-chart-pie icon"></i> Ana Ekran</a>
+                <a href="giris_cikis.html" class="nav-item"><i class="fa-solid fa-right-to-bracket icon"></i> Giriş /
+                    Çıkış</a>
+                <a href="tarifeler.html" class="nav-item"><i class="fa-solid fa-tags icon"></i> Tarifeler</a>
+                <a href="raporlar.html" class="nav-item"><i class="fa-solid fa-chart-line icon"></i> Finansal
+                    Raporlar</a>
+                <a href="personel.html" class="nav-item"><i class="fa-solid fa-users icon"></i> Personel Yönetimi</a>
+                <a href="vatandas.html" class="nav-item" target="_blank"><i class="fa-solid fa-globe icon"></i> Vatandaş
+                    Portalı</a>
+            </nav>
+        </aside>
+
+        <!-- Ana İçerik -->
+        <main class="main-content">
+            <!-- Üst Bar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Plaka, Müşteri veya Alan Ara...">
+                </div>
+                <div class="header-right">
+                    <button class="notification-btn"><i class="fa-regular fa-bell"></i><span
+                            class="dot"></span></button>
+                    <div class="admin-profile">
+                        <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="admin-info">
+                            <span class="name">Sistem Yöneticisi</span>
+                            <span class="role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard İçeriği -->
+            <section class="dashboard">
+                <h1 class="page-title">Sistem Özeti</h1>
+
+                <!-- İstatistik Kartları -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel fade-in-1">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>İçerideki Araçlar</h3>
+                            <div class="stat-row">
+                                <p class="stat-number">42</p>
+                                <span class="trend up"><i class="fa-solid fa-arrow-up"></i> 12%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass-panel fade-in-2">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-square-parking"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Boş Alan (Kapasite)</h3>
+                            <div class="stat-row">
+                                <p class="stat-number">18 <span>/ 60</span></p>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card glass-panel fade-in-3">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3>Bugünkü Gelir</h3>
+                            <div class="stat-row">
+                                <p class="stat-number">₺1,240</p>
+                                <span class="trend up"><i class="fa-solid fa-arrow-up"></i> 5%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hızlı İşlemler -->
+                <div class="quick-actions fade-in-4">
+                    <button class="btn btn-primary"><i class="fa-solid fa-plus"></i> Yeni Araç Girişi</button>
+                    <button class="btn btn-secondary"><i class="fa-solid fa-right-from-bracket"></i> Araç Çıkışı
+                        (Ödeme)</button>
+                </div>
+
+                <!-- Veri Tablosu -->
+                <div class="recent-vehicles glass-panel fade-in-5">
+                    <div class="table-header">
+                        <h2>Son Giriş Yapan Araçlar</h2>
+                        <button class="btn-text">Tümünü Gör</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Plaka</th>
+                                    <th>Müşteri / Tip</th>
+                                    <th>Giriş Saati</th>
+                                    <th>Park Alanı</th>
+                                    <th>Durum</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="plate">34 ABC 123</span></td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <span class="user-name">Standart</span>
+                                            <span class="car-type">Otomobil</span>
+                                        </div>
+                                    </td>
+                                    <td>10:45</td>
+                                    <td><span class="spot-badge">A-01</span></td>
+                                    <td><span class="status-badge active">İçeride</span></td>
+                                    <td><button class="btn-action"><i
+                                                class="fa-solid fa-ellipsis-vertical"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="plate">06 DEF 456</span></td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <span class="user-name">VIP Abone</span>
+                                            <span class="car-type">Minibüs</span>
+                                        </div>
+                                    </td>
+                                    <td>11:20</td>
+                                    <td><span class="spot-badge">B-03</span></td>
+                                    <td><span class="status-badge active">İçeride</span></td>
+                                    <td><button class="btn-action"><i
+                                                class="fa-solid fa-ellipsis-vertical"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="plate">35 GHI 789</span></td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <span class="user-name">Standart</span>
+                                            <span class="car-type">Otomobil</span>
+                                        </div>
+                                    </td>
+                                    <td>11:55</td>
+                                    <td><span class="spot-badge">A-12</span></td>
+                                    <td><span class="status-badge active">İçeride</span></td>
+                                    <td><button class="btn-action"><i
+                                                class="fa-solid fa-ellipsis-vertical"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>

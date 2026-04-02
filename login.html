@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sisteme Giriş | OtoPark Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            /* Şık bir otopark kapak resmi */
+            background: url('https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Arka planı karartma (Premium görünüm) */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            z-index: 1;
+        }
+
+        .login-box {
+            position: relative;
+            z-index: 2;
+            width: 400px;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .form-control {
+            background-color: rgba(0, 0, 0, 0.4) !important;
+            padding: 16px !important;
+            border-radius: 12px;
+        }
+
+        .error-msg {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay"></div>
+
+    <div class="login-box fade-in-1">
+        <div class="logo-icon-bg" style="margin: 0 auto 20px auto; width: 60px; height: 60px; font-size:30px;">🚗</div>
+        <h2 style="margin-bottom: 5px; font-size: 26px;">OtoPark <span style="color:var(--accent-primary)">Pro</span>
+        </h2>
+        <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 14px;">Yönetici ve Personel Giriş Kapısı
+        </p>
+
+        <form id="loginForm" onsubmit="event.preventDefault(); girisKontrol();" class="custom-form"
+            style="text-align: left; gap: 15px;">
+            <div class="form-group">
+                <label>Kullanıcı Adı veya Sicil No</label>
+                <input type="text" id="kAdi" class="form-control" placeholder="Örn: admin veya #P-1001" required>
+            </div>
+
+            <div class="form-group" style="position: relative;">
+                <label>Şifre</label>
+                <input type="password" id="kSifre" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <div id="hataMesaji" class="error-msg">
+                <i class="fa-solid fa-triangle-exclamation"></i> Kullanıcı adı veya şifre hatalı! <br><strong>(İpucu:
+                    admin / 1234)</strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block mt-4"
+                style="padding: 16px; font-size: 16px; border-radius: 12px;">Sisteme Giriş Yap</button>
+
+            <div style="margin-top: 25px; text-align: center;">
+                <a href="vatandas.html"
+                    style="color: var(--text-secondary); font-size: 13px; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.2); pb-1 transition: color 0.3s;"
+                    onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--text-secondary)'">
+                    Müşteri / Vatandaş Portalı Geçişi
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function girisKontrol() {
+            const u = document.getElementById('kAdi').value;
+            const p = document.getElementById('kSifre').value;
+
+            // Simülasyon: Yönetici Girişi (Dashboard'a Yönlendirir)
+            if (u === "admin" && p === "1234") {
+                window.location.href = "index.html"; // Yönetici Dashboard
+            }
+            // Simülasyon: Personel/Gişe Görevlisi Girişi (Direkt Araç Giriş Çıkış Paneline Yönlendirir)
+            else if (u.includes("P-") && p.length > 0) {
+                window.location.href = "giris_cikis.html"; // Gişe Ekranı
+            }
+            // Hata
+            else {
+                document.getElementById('hataMesaji').style.display = 'block';
+                document.getElementById('kSifre').value = ''; // Şifreyi boşalt
+            }
+        }
+    </script>
+</body>
+
+</html>
